@@ -119,7 +119,6 @@ target_compile_definitions(pi_controller PRIVATE
     # heap; the two 4KB core stacks live in the separate SCRATCH_X/Y banks.)
     PICO_HEAP_SIZE=0x8000
     PICO_USE_STACK_GUARDS=1
-    PICO_STACK_GUARDS=1
 )
 
 # COMPILER DEBUG OPTIONS - Enable debugging features
