@@ -21,7 +21,6 @@
  * @{
  */
 #define TM1639_CMD_DATA_WRITE      0x02U /**< Auto-increment data write (bit-reversed for MSB-first SPI). */
-#define TM1639_CMD_DATA_READ_KEYS  0x42U /**< Key scanning data read (bit-reversed for MSB-first SPI). */
 #define TM1639_CMD_FIXED_ADDR      0x22U /**< Fixed address write (bit-reversed for MSB-first SPI). */
 #define TM1639_CMD_DISPLAY_OFF     0x01U /**< Display off command (bit-reversed for MSB-first SPI). */
 #define TM1639_CMD_DISPLAY_ON      0x11U /**< Display on command base (bit-reversed for MSB-first SPI). */
