@@ -104,7 +104,7 @@ For protocol framing, payload layouts, and pre-COBS example frames, see `docs/CO
 - The status LED indicates error categories using blink patterns while the watchdog records persistent fault types. Counters and error types feed the `PC_ERROR_STATUS_CMD` response for host-side inspection.
 
 ## Hardware Platform
-- Target: Raspberry Pi Pico (RP2040) with the pinned Pico SDK 2.3.0 and FreeRTOS V11.3.0 submodules.
+- Target: Raspberry Pi Pico (RP2040) with the pinned Pico SDK 2.3.1 and FreeRTOS V11.3.3 submodules.
 - Output SPI clock uses the Pico default pins 18 (SCK) and 19 (TX). Input multiplexers and PWM run on the GPIO assignments listed above.
 - Only the supervisor feeds the five-second watchdog. Four seconds without progress from an active task stops feeding; fatal errors also stop feeding. An intentional indefinite decode queue wait is exempt. SPI operates at 1 MHz.
 
