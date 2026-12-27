@@ -94,3 +94,19 @@ The `uncrustify` pin is split by architecture because its Debian binary
 rebuild version differs between ARM64 and AMD64. Exact version pins against
 changing repositories do not provide historical reproducibility; that
 requires a Debian snapshot repository as well.
+
+## Running the CI checks without CI
+
+`scripts/run_checks_docker.sh` builds this image and runs, inside it, the
+formatting check, release firmware build, Cppcheck/MISRA and host tests. It
+needs Docker and initialized submodules. The repository is mounted read-only and
+copied into the container, so local build directories are not touched.
+
+```sh
+git submodule update --init --recursive
+scripts/run_checks_docker.sh
+```
+
+Behind a TLS-intercepting proxy (for example a cloud agent session), also set
+`EXTRA_CA_CERT` to the proxy CA bundle. The build needs access to
+`deb.debian.org`, and the checks clone picotool and Cppcheck addons from GitHub.
