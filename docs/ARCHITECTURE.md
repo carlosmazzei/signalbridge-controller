@@ -7,7 +7,7 @@ The Signalbridge Controller firmware runs on the Raspberry Pi Pico using the sym
 The system follows a producer–consumer pipeline that spreads work across the two RP2040 cores. Core 0 focuses on USB communication through TinyUSB, while Core 1 manages input processing and application logic. Queues connect the tasks so producers and consumers stay decoupled. Illustrations for the task layout and data flow are available in the assets directory and referenced below.
 
 - Task and queue diagram: `../assets/task_diagram_en.png`
-- Data flow diagram: `../assets/data_flow_diagram_en.png`
+- Data flow diagram: `../assets/dataflow_diagram_en.png`
 
 ## Task Architecture
 Nine principal tasks divide responsibilities with explicit core affinity:

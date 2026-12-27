@@ -3,11 +3,11 @@
 This devcontainer provides a complete development environment for the Pico SignalBridge Controller project including:
 
 ## Development Tools
-- **Build System**: CMake, Ninja, Make
-- **Compilers**: GCC, Clang, ARM GCC toolchain
-- **Debuggers**: GDB, LLDB, OpenOCD
-- **Code Quality**: Uncrustify, Cppcheck, Clang-tidy
-- **Documentation**: Doxygen with Graphviz
+- **Build System**: CMake, Make
+- **Compilers**: GCC, ARM GCC toolchain
+- **Debuggers**: GDB (multiarch), OpenOCD
+- **Code Quality**: Uncrustify, Cppcheck, Flawfinder
+- **Documentation**: Doxygen
 
 ## Testing & Coverage
 - **CMocka Test Framework**: Modern C testing with powerful mocking capabilities
@@ -24,30 +24,30 @@ This devcontainer provides a complete development environment for the Pico Signa
 ## VS Code Extensions
 - C/C++ IntelliSense and debugging
 - CMake Tools integration
-- Test Explorer with CMocka support
-- Coverage visualization
-- ARM Cortex debugging
-- Serial monitor support
+- Python
+- Doxygen comment generation
+- Uncrustify formatting
+- SonarLint and C/C++ lint
+- Hex editor
+- GitHub Copilot and ChatGPT
 
 ## Quick Commands
-Access via Command Palette (Ctrl+Shift+P) → "Tasks: Run Task":
+Access via Command Palette (Ctrl+Shift+P) -> "Tasks: Run Task":
 
-### Build Tasks
-- **Build Project** - Standard embedded build
-- **Clean Build** - Full rebuild
+- **Initialize Submodules** / **Update Submodules**
+- **CMake Configure**
 - **Generate Documentation** - Doxygen HTML docs
+- **uncrustify** - format current file
+- **uncrustify all C/C++ files** - format entire codebase
+- **Run Cppcheck (Full Analysis)**, **(Quick Check)** and **(Single File)**
 
-### Test Tasks  
-- **Build Tests** - Compile unit tests
-- **Run All Tests** - Execute complete test suite
-- **Run COBS Tests** - Test COBS encoding/decoding
-- **Run Error Management Tests** - Test statistics & error handling
-- **Generate Coverage Report** - HTML coverage analysis
-- **Clean Tests** - Remove test build artifacts
+Build, test and coverage run from the terminal with CMake presets:
 
-### Format Tasks
-- **uncrustify** - Format current file
-- **uncrustify all C/C++ files** - Format entire codebase
+```bash
+cmake --preset pico-release && cmake --build --preset pico-release
+cmake --preset host-tests && cmake --build --preset host-tests && ctest --preset host-tests
+cmake --build --preset host-tests-coverage
+```
 
 ## Getting Started
 1. Open project in VS Code with DevContainers extension
