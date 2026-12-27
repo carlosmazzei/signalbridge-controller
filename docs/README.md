@@ -12,6 +12,9 @@ project overview, see [`../README.md`](../README.md).
 ## Host Integration
 - [SIGNALBRIDGE_HOST_LIB_SPEC.md](SIGNALBRIDGE_HOST_LIB_SPEC.md) — self-contained specification for implementing a host-side communication library (COBS protocol, command reference, event-driven API, multi-board management, wire-format examples).
 
+## Planning
+- [FUTURE_WORK.md](FUTURE_WORK.md) — features that were started but not finished.
+
 ## Tooling
 - [CPPCHECK_SETUP.md](CPPCHECK_SETUP.md) — Cppcheck + MISRA C:2012 configuration and workflow.
 

@@ -61,7 +61,7 @@ Status: fully configured and ready for one-click setup.
 **Configuration details**
 - Debian-based base image with dependencies pinned in dependencies.json.
 - Post-creation setup initializes submodules and environment variables.
-- Predefined tasks for build, clean, formatting, and documentation generation.
+- Predefined tasks for submodules, CMake configuration, formatting, static analysis, and documentation generation.
 
 **Environment variables**
 - PICO_SDK_PATH and FREERTOS_KERNEL_PATH are set to the lib submodule locations.
@@ -73,7 +73,7 @@ If containers are not available, install CMake, Doxygen, Python 3, the GNU Arm E
 
 ## Building
 - Initialize submodules before first build to pull the Pico SDK and FreeRTOS Kernel.
-- Configure and build with CMake presets: `cmake --preset pico-release && cmake --build --preset pico-release` (use `pico-debug` for debug builds). VS Code tasks named **Build Project** and **Clean Build** provide the same workflow.
+- Configure and build with CMake presets: `cmake --preset pico-release && cmake --build --preset pico-release` (use `pico-debug` for debug builds).
 - The resulting UF2 image appears under `build-release/src/pi_controller.uf2` (or `build-debug/src/pi_controller.uf2` for the debug preset); copy it to the Pico while it is in BOOTSEL mode.
 
 ## Features and Architecture
@@ -110,7 +110,7 @@ For protocol framing, payload layouts, and pre-COBS example frames, see `docs/CO
 
 ## Code Quality and Documentation
 - MISRA C:2012 guidance informs implementation choices; suppressions are documented for external dependencies and hardware access.
-- Formatting uses Uncrustify with `uncrustify.cfg`. VS Code tasks cover formatting, builds, and documentation generation.
+- Formatting uses Uncrustify with `uncrustify.cfg`. VS Code tasks cover formatting, CMake configuration, static analysis, and documentation generation.
 - Static analysis relies on cppcheck with the MISRA addon, SonarLint, and Flawfinder. Helper scripts under `scripts/` wrap common checks.
 - Doxygen configuration lives in `docs/Doxyfile`, and generated HTML output is written to `docs/html/`.
 

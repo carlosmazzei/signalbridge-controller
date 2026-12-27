@@ -1,8 +1,8 @@
 # Future work
 
-Features that were prepared in the code but never finished. The unused code is
-being removed; this file records the intent so it can be picked up later. The
-diff of each pull request holds the removed code.
+Features that were prepared in the code but never finished. The unused code was
+removed; this file records the intent so it can be picked up later. The diff of
+each pull request holds the removed code.
 
 ## Runtime encoder enable mask
 
